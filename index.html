@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arnav Warale — Software &amp; Cybersecurity</title>
+<meta name="description" content="Arnav Warale is a software builder and cybersecurity enthusiast in Pune, a Computer Engineering student, and the Founder and President of Syntax Squad.">
+<link rel="preload" as="font" href="assets/fonts/cinzel-latin-400-normal.woff2" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/images/valley.webp" as="image">
+<link rel="preload" href="assets/images/napoleon.webp" as="image">
+<link rel="stylesheet" href="styles/style.css">
+<link rel="stylesheet" href="styles/museum.css">
+<script defer src="scripts/main.js"></script>
+<script defer src="scripts/museum.js"></script>
+<script defer src="scripts/paper-burn.js"></script>
+<script defer src="scripts/intro.js"></script>
+</head>
+<body>
+<script>
+if ((!location.hash || location.hash === '#home') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.documentElement.classList.add('opening')
+  window.openingTimeout = setTimeout(() => document.documentElement.classList.remove('opening'), 14000)
+}
+</script>
+<canvas id="opening" aria-hidden="true"></canvas>
+<button id="intro-audio" hidden>Enable sound</button>
+<header>
+<button id="sound" aria-pressed="true"><span class="bars"><i></i><i></i><i></i><i></i><i></i></span><span id="status">Sound on</span></button>
+<button id="menu" aria-expanded="false" aria-controls="chapters"><span>Menu</span><b></b></button>
+</header>
+<nav id="chapters" hidden aria-label="Chapters">
+<a href="#home">Prologue</a><a href="#origin">The Origin</a><a href="#arsenal">The Arsenal</a><a href="#campaigns">Top Campaign</a><a href="#honours">Honours Museum</a><a href="#community">Community</a><a href="#dispatch">Dispatch</a>
+</nav>
+<main>
+<div id="home">
+<section class="stage">
+<div class="camera">
+<div class="view"><canvas id="fires" width="1672" height="941" aria-hidden="true"></canvas></div>
+<div class="title">
+<h1 aria-label="Arnav Warale">ARNAV</h1>
+</div>
+<div class="portrait"><img class="figure" alt="Napoleon in a crimson cloak overlooking the Alps" src="assets/images/napoleon.webp"></div>
+</div>
+<div class="shade"></div>
+<canvas id="embers" aria-hidden="true"></canvas>
+<div class="base">
+<div class="location">Pune, India<time></time></div>
+<a href="#origin" class="scroll">Scroll to explore<svg width="18" height="38" viewBox="0 0 18 38"><path stroke="currentColor" fill="none" d="M9 0v36m-6-7 6 7 6-7"/></svg></a>
+<div class="role">Software Builder<br><em>Cybersecurity Enthusiast</em></div>
+</div>
+</section>
+</div>
+<section id="origin" class="paper">
+<svg class="route" viewBox="0 0 1000 560" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M280 560 Q345 505 400 515T480 430C460 380 569 383 540 320S460 281 465 261S560 229 584 250S610 321 676 310S740 265 790 295L885 292"/></svg>
+<div class="copy"><small>Chapter I &nbsp; / &nbsp; About</small>
+<h2>The <em>Origin</em></h2>
+<p>I’m Arnav Warale. I study Computer Engineering at TSSMS PPVIT, affiliated with Savitribai Phule Pune University (SPPU).</p>
+<p>I build AI tools for personal finance, learning and focus. My interest in cybersecurity shapes how I think about the data these apps collect, who can access it and how to keep it private.</p>
+<p>I’m the Founder and President of Syntax Squad, where students team up to build projects. I’ve also been a speaker at GDG Pune.</p>
+<p>I’ve competed in <em>15+ national and domestic hackathons</em> and attended <em>50+ tech events</em>.</p>
+<a class="next" href="#arsenal">The Arsenal &nbsp; ↓</a></div>
+</section>
+<section id="arsenal" class="dark">
+<div class="copy"><small>Chapter II &nbsp; / &nbsp; Skills</small><h2>The <em>Arsenal</em></h2>
+<div class="row">Languages <span>Python · Java</span></div>
+<div class="row">Web &amp; apps <span>React · Next.js · Tailwind CSS · FastAPI · Flask · Streamlit</span></div>
+<div class="row">Cybersecurity <span>Database&nbsp;manipulation · SQL&nbsp;injection · Data&nbsp;tracing · Digital&nbsp;forensics</span></div>
+<div class="row">AI &amp; ML <span>Computer vision · LLM pipelines · Gemini API · Groq API</span></div>
+<div class="row">Tools &amp; deployment <span>GitHub · Vercel</span></div>
+<a class="next" href="#campaigns">Top Campaign &nbsp; ↓</a></div>
+</section>
+<section id="campaigns" class="paper">
+<div class="copy"><small>Chapter III &nbsp; / &nbsp; Selected work</small><h2>Top <em>Campaign</em></h2>
+<details>
+<summary><span>01 &nbsp; Auto Reward Agent</span><small>AI · Autonomous agent</small></summary>
+<p>An autonomous agent that evaluates contributions and assigns rewards.</p>
+<div class="links"><a href="https://github.com/arnavwarale27-bot/auto-reward-agent-arnav" aria-label="Auto Reward Agent on GitHub">GitHub ↗</a></div>
+</details>
+<details>
+<summary><span>02 &nbsp; Finwise</span><small>Fintech · AI · Web</small></summary>
+<p>An AI tool that helps people weigh everyday financial decisions.</p>
+<div class="links"><a href="https://github.com/arnavwarale27-bot/finwise" aria-label="Finwise on GitHub">GitHub ↗</a></div>
+</details>
+<details>
+<summary><span>03 &nbsp; FocusIQ</span><small>Productivity · App</small></summary>
+<p>A task manager designed to help people stay focused on the work at hand.</p>
+<div class="links"><a href="https://github.com/arnavwarale27-bot/FocusIQ" aria-label="FocusIQ on GitHub">GitHub ↗</a></div>
+</details>
+<details>
+<summary><span>04 &nbsp; Block Verichain</span><small>Blockchain · Digital identity</small></summary>
+<p>Built for SIH 2026, Block Verichain uses blockchain records to help people verify their identity and prove ownership of digital assets.</p>
+<div class="links"><a href="https://github.com/arnavwarale27-bot/blockchain-verichain-" aria-label="Block Verichain on GitHub">GitHub ↗</a></div>
+</details>
+<details>
+<summary><span>05 &nbsp; F1 Portfolio</span><small>Web design · Animation</small></summary>
+<p>After a cinematic opening, a Formula 1 car races down the page as you scroll. Speed up to kick up tire smoke or stop to see the brake lights glow.</p>
+<div class="links"><a href="https://github.com/arnavwarale27-bot/portfolio-2.0" aria-label="F1 Portfolio on GitHub">GitHub ↗</a> <a href="https://portfolio-2-0-three-chi.vercel.app/" aria-label="View F1 Portfolio">View site ↗</a></div>
+</details>
+<details>
+<summary><span>06 &nbsp; HF26-23</span><small>Hackfest 2026 · Prototype</small></summary>
+<p>A prototype my team built together for Hackfest 2026.</p>
+<div class="links"><a href="https://github.com/hackfest-dev/HF26-23" aria-label="HF26-23 on GitHub">GitHub ↗</a></div>
+</details>
+<details>
+<summary><span>07 &nbsp; Zero Trace</span><small>Cybersecurity · AI</small></summary>
+<p>Zero Trace helps security analysts group related alerts into incidents and draft investigation reports using evidence from system and network logs.</p>
+<div class="links"><a href="https://github.com/arnavwarale27-bot/ZEROTRACE" aria-label="Zero Trace on GitHub">GitHub ↗</a></div>
+</details>
+
+<a href="#honours" class="next">Honours Museum &nbsp; ↓</a></div>
+</section>
+<section id="honours" class="dark">
+  <div class="copy">
+    <small>Chapter IV &nbsp; / &nbsp; Milestones</small>
+    <h2>Honours <em>Museum</em></h2>
+    <div class="record"><em>4+ hackathon wins</em><span aria-hidden="true">✦</span><em>3+ AI products shipped</em></div>
+    <button type="button" id="enter-museum" aria-haspopup="dialog" aria-controls="museum">
+      <span>Enter museum</span><span aria-hidden="true">⟶</span>
+    </button>
+  </div>
+  <a class="next" href="#community">Community &nbsp; ↓</a>
+</section>
+<section id="community" class="paper">
+<div class="copy"><small>Chapter V &nbsp; / &nbsp; Leadership</small><h2>Community</h2>
+<dl>
+<dt>Syntax Squad<br><em>Founder and President</em></dt><dd>I lead a student community where people find teammates, share ideas and build projects together.</dd>
+<dt>Internshala Student Partner</dt><dd>Since September 2026, I've helped students on campus find internships, technical training and career opportunities.</dd>
+<dt>Workshops &amp; talks</dt><dd>I teach through workshops and events, including a lecture on computer vision.</dd>
+<dt>AI/ML Infera<br><em>Former member</em></dt><dd>I helped promote and organize student events on AI and machine learning.</dd>
+</dl>
+<a href="#dispatch" class="next">Send a dispatch &nbsp; ↓</a></div>
+</section>
+<section id="dispatch" class="dark">
+<div class="copy"><small>Chapter VI &nbsp; / &nbsp; Contact</small><h2>Send a <em>Dispatch</em></h2>
+<small>Open to opportunities</small>
+<p>Have a project in mind? Tell me what you're building.</p>
+<div class="links"><a href="mailto:arnavwarale84@gmail.com">arnavwarale84@gmail.com</a><a href="https://github.com/arnavwarale27-bot">GitHub ↗</a></div>
+<a class="next" href="#home">Back to the beginning &nbsp; ↑</a>
+<footer>© Arnav Warale · Pune, Maharashtra, India</footer></div>
+</section>
+</main>
+<dialog id="museum" aria-label="Honours Museum" aria-describedby="turn-hint">
+  <div class="panorama">
+    <div class="rotunda">
+      <div class="parquet" aria-hidden="true"></div>
+      <div class="canopy" aria-hidden="true"></div>
+      <article class="wall">
+        <button type="button" class="exhibit">
+          <span class="gilt"><span class="painting" style="--art:0% 0%"></span></span>
+          <span class="plaque">
+            <small>Runner-up</small>
+            <strong>U’Lectro 25–26</strong>
+            <span>I led the team and headed software development, from our first idea through the final build.</span>
+          </span>
+        </button>
+      </article>
+      <article class="wall">
+        <button type="button" class="exhibit">
+          <span class="gilt"><span class="painting" style="--art:50% 0%"></span></span>
+          <span class="plaque">
+            <small>Second place · Solo developer</small>
+            <strong>Google Gemini Hackathon</strong>
+            <span>I placed second in the solo developer category at IIT Kanpur’s online hackathon.</span>
+          </span>
+        </button>
+      </article>
+      <article class="wall">
+        <button type="button" class="exhibit">
+          <span class="gilt"><span class="painting" style="--art:100% 0%"></span></span>
+          <span class="plaque">
+            <small>Top 50 · Special Appreciation</small>
+            <strong>Nitte University, Udupi</strong>
+            <span>Selected from 780 applications. My carbon tracking app earned Special Appreciation at the 48-hour hackathon.</span>
+          </span>
+        </button>
+      </article>
+      <article class="wall">
+        <button type="button" class="exhibit">
+          <span class="gilt"><span class="painting" style="--art:0% 100%"></span></span>
+          <span class="plaque">
+            <small>National selection</small>
+            <strong>India Innovates 2026</strong>
+            <span>I was selected to take part in India Innovates 2026 at Bharat Mandapam, New Delhi.</span>
+          </span>
+        </button>
+      </article>
+      <article class="wall">
+        <button type="button" class="exhibit">
+          <span class="gilt"><span class="painting" style="--art:50% 100%"></span></span>
+          <span class="plaque">
+            <small>Student Partner · 2026</small>
+            <strong>Internshala</strong>
+            <span>I was selected as an Internshala Student Partner to help students find internships and training opportunities.</span>
+          </span>
+        </button>
+      </article>
+      <article class="wall">
+        <button type="button" class="gate" aria-label="Exit museum through the circular gate">
+          <span class="portal"></span>
+          <span class="gate-label">Exit museum &nbsp; ⟶</span>
+        </button>
+      </article>
+    </div>
+  </div>
+  <div class="room-bar">
+    <span>Honours <em>Museum</em></span>
+    <button type="button" id="room-sound" aria-pressed="true">Sound on</button>
+    <button type="button" id="to-gate">Find exit <span aria-hidden="true">◎</span></button>
+  </div>
+  <div class="room-navigation">
+    <button type="button" id="turn-left" aria-label="Turn left" autofocus>←</button>
+    <div id="wall-index" role="group" aria-label="Choose an exhibit or the exit"></div>
+    <button type="button" id="turn-right" aria-label="Turn right">→</button>
+  </div>
+  <small id="turn-hint">Drag to look around &nbsp; · &nbsp; 360°</small>
+  <small id="art-hint">Select a painting to inspect</small>
+  <div class="doors" aria-hidden="true"><div></div><div></div></div>
+  <dialog id="inspection" aria-label="Exhibit close-up">
+    <div class="close-up"></div>
+    <button type="button" id="back-to-room">← Return to room</button>
+  </dialog>
+</dialog>
+</body></html>

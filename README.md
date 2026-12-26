@@ -1,0 +1,35 @@
+# Nepolian Portfolio
+
+Arnav Warale’s interactive portfolio, inspired by the art and architecture of the Napoleonic era.
+
+## Run locally
+
+From the repository root, start a static web server.
+
+```sh
+python3 -m http.server 4173 --bind 127.0.0.1
+```
+
+Open [the portfolio](http://127.0.0.1:4173/) in your browser. Serving the files over HTTP lets the Web Audio API load the soundtracks. No build step or package installation is required.
+
+## Explore
+
+- Watch the golden lettering burn away, or click, scroll, or press Escape to skip.
+- Move the pointer horizontally for parallax. Scroll through the chapters or use the menu.
+- Enter the Honours Museum. Drag, swipe, or use the left and right arrow keys to turn. Select a painting to read its plaque. Use the circular gate or Escape to leave.
+- Use the sound switch to mute or resume playback. Some browsers require a tap before audio starts.
+
+## Project layout
+
+| Path | Contents |
+| --- | --- |
+| `index.html` | Portfolio text, project links, chapter navigation, and museum exhibits |
+| `styles/` | Main layout, responsive styling, and 3D museum |
+| `scripts/main.js` | Chapter transitions, battlefield, clock, and shared audio controls |
+| `scripts/intro.js` and `scripts/paper-burn.js` | Letter tracing, camera motion, fire, smoke, and ash |
+| `scripts/museum.js` | Museum navigation, exhibit close-ups, and narration |
+| `assets/images/` | WebP artwork for the battlefield, map, gallery, and gate |
+| `assets/audio/` | Opening track, writing and fire effects, and museum narration |
+| `assets/fonts/` | Local WOFF2 fonts and their licenses |
+
+The browser renders the animated sequences in real time with Canvas, JavaScript, and CSS. There are no standalone video files. The site respects the browser’s reduced-motion preference.

@@ -1,0 +1,201 @@
+@font-face{font-family:Cinzel;src:url(../assets/fonts/cinzel-latin-400-normal.woff2)}
+@font-face{font-family:Book;src:url(../assets/fonts/cormorant-garamond-latin-400-normal.woff2)}
+@font-face{font-family:Book;src:url(../assets/fonts/cormorant-garamond-latin-400-italic.woff2);font-style:italic}
+*{box-sizing:border-box}
+:root{--cream:#f4e7cf;--gold:#dec08a;--pad:4.2vw;scroll-behavior:smooth}
+body{margin:0;background:#0e0b09;color:var(--cream);font-family:Book,serif}
+a,button{color:inherit;text-decoration:none}
+button{background:none;border:0;padding:0;cursor:pointer;min-height:44px}
+header,header button,.bars,.base{display:flex;align-items:center}
+header{justify-content:flex-end;position:fixed;inset:0 0 auto;z-index:5;padding:clamp(16px,3.6vh,45px) var(--pad);gap:3vw;pointer-events:none;transition:color .3s}
+header>*{pointer-events:auto}
+.ink{color:#361e0e}
+button,.scroll,.location,small,.next,nav a:before{font:500 clamp(10px,.79vw,14px)/1.4 Arial,sans-serif;text-transform:uppercase;letter-spacing:.19em}
+button{gap:14px}
+.bars{gap:3px;height:25px}
+.bars i{width:1.5px;height:5px;background:currentColor}
+.bars i:nth-child(2){height:13px;animation-delay:-.45s}
+.bars i:nth-child(3){height:19px;animation-delay:-.22s}
+.bars i:nth-child(4){height:10px;animation-delay:-.64s}
+[aria-pressed=true] i{animation:wave .7s infinite alternate}
+@keyframes wave{to{transform:scaleY(.3)}}
+b{width:34px;display:grid;gap:7px}
+b:after,b:before{content:'';height:1px;background:currentColor;transition:.3s}
+[aria-expanded=true] b:before{transform:translateY(4px) rotate(45deg)}
+[aria-expanded=true] b:after{transform:translateY(-4px) rotate(-45deg)}
+nav:not([hidden]){position:fixed;inset:0;z-index:4;background:linear-gradient(#100c09ec,#100c09cd),url(../assets/images/valley.webp) center/cover;display:grid;align-content:center;padding:12vh 12vw 3vh;counter-reset:chapter}
+nav a{font-size:min(8vh,10vw);border-bottom:1px solid #dec08a55;padding:1vh 0}
+nav a:before{content:"0" counter(chapter);counter-increment:chapter;color:var(--gold);vertical-align:middle;margin-right:4vw}
+nav a:hover,button:hover,.scroll:hover{color:#c59554}
+#home{height:185svh}
+/* Depth scales compensate for the 160vw perspective at the resting angle. */
+.camera{
+  position:absolute;
+  inset:0;
+  transform-style:preserve-3d;
+  transform:rotateY(calc(var(--look,0) * -7deg));
+}
+.stage{perspective:160vw;height:100svh;position:sticky;top:0;overflow:hidden;isolation:isolate;background:#140c07;animation:appear 1.65s .18s ease-in-out backwards}
+.view,.shade,canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.view{container-type:size;background:linear-gradient(#0807067d,transparent 66%),url(../assets/images/valley.webp) center/cover;filter:saturate(.76);transform:translateZ(-36vw) scale(calc(1.395 + .21 * var(--p,0)))}
+.title{position:absolute;inset:0;padding-top:18svh;width:100%;text-align:center;transform:translateZ(-10vw) scale(calc(1.0625 + var(--p,0)*.6));opacity:calc(1 - var(--p,0)*2.9)}
+h1{font:400 min(20vw,34vh)/1.1 Cinzel,serif;margin:0;letter-spacing:.05em;padding-left:.05em;color:#f4e6c9;animation:enter 1.55s .86s cubic-bezier(.2,.65,.25,1) backwards}
+.portrait{position:absolute;inset:0;transform:translateZ(26vw) scale(.8375)}
+.figure{position:absolute;top:39%;left:51.5%;height:78%;transform-origin:45% 68%;transform:translateX(-50%) scale(calc(1 + var(--p,0)*2.8));mask-image:linear-gradient(90deg,black 81%,transparent 100%);filter:brightness(.88)}
+.shade{background:linear-gradient(transparent 68%,#080604df 100%),radial-gradient(ellipse at center, transparent 45%,#08060469);box-shadow:inset 0 0 8vw #0806044a}
+.stage:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(130deg,#240805,#090605);opacity:calc(var(--p,0)*1.8 - .8)}
+.base{position:absolute;inset:auto var(--pad) 6% ;justify-content:space-between;opacity:calc(1 - var(--p,0)*5);animation:appear .85s 1.66s backwards}
+.role{text-align:right;font-size:clamp(23px,2.25vw,50px);line-height:1.03}
+.role em{color:var(--gold)}
+.location{text-align:left;line-height:2.3}
+time{display:block;color:var(--gold);font-variant-numeric:tabular-nums}
+.scroll{position:absolute;bottom:-1vh;left:50%;transform:translateX(-50%);display:grid;justify-items:center;gap:16px;font-size:clamp(9px,.7vw,13px);letter-spacing:.28em;white-space:nowrap}
+.scroll svg{color:var(--gold);animation:drift 2s ease-in-out infinite}
+@keyframes drift{50%{transform:translateY(7px)}}
+@keyframes appear{from{opacity:0}}
+@keyframes enter{from{translate:0 .08em;opacity:0;filter:blur(5px);letter-spacing:.095em}}
+.portrait{animation:appear 1.15s .55s backwards}
+header{animation:appear .8s 1.5s backwards}
+header:focus-within,body:has(nav:not([hidden])) header{opacity:1!important}
+.paper,.dark{min-height:100svh;position:relative;display:flex;align-items:center;padding:16vh 9vw 12vh}
+.paper{color:#301b0d;background:linear-gradient(90deg,#f4d7a6ed,transparent 75%),url(../assets/images/alps.webp) center/100% 100%}
+.route{position:absolute;inset:0;width:100%;height:100%;stroke:#8f2c1c;fill:none;stroke-width:2;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2s}
+.visible .route{stroke-dashoffset:0}
+.copy{position:relative;width:100%}
+h2{font:400 clamp(54px,8vw,160px)/1 Book;margin:.3em 0 .5em;letter-spacing:-.05em}
+p,.row,summary{font-size:clamp(22px,2.2vw,48px)}
+p{max-width:28vw}
+.next{display:inline-block;margin-top:5vh;border-bottom:1px solid;padding-bottom:10px}
+.dark{background:linear-gradient(#0c0907ec,#0c0907dd),url(../assets/images/valley.webp) center/cover}
+.row,summary{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #bea67f75;padding:2.5vh 0}
+.row span{font-style:italic;color:var(--gold)}
+#campaigns,#community{background:linear-gradient(#f0d4a7dc,#efcea0dc),url(../assets/images/alps.webp) center/cover}
+summary{cursor:pointer;border-color:#301b0d55}
+summary:after{content:'+'}
+details[open] summary:after{content:'−'}
+details p,#dispatch p{max-width:none}
+#dispatch{text-align:center;background:linear-gradient(#0c0907aa,#0c0907bb),url(../assets/images/valley.webp) center/cover}
+@media(max-aspect-ratio: 6/5){
+.title{padding-top:24svh}
+.figure{top:calc(22% + 17vw);height:75%}
+.view{background-position:32% center;--anchor:32%}
+p{max-width:55vw}
+}
+@media(max-width:700px){
+:root{--pad:6vw}
+header{gap:6vw}
+button{font-size:9px;gap:9px}
+b{width:24px}
+.title{padding-top:23svh}
+h1{font-size:21vw;margin-top:2vh;letter-spacing:.025em;padding-left:.025em}
+.figure{top:calc(21% + 22vw);height:72%;left:55%}
+.base{bottom:4%;align-items:end}
+.scroll{font-size:0;gap:0;bottom:0}
+.role{font-size:19px}
+.location{font-size:8px;letter-spacing:.11em}
+.paper{background-size:cover;background-position:26% center}
+.route{display:none}
+p{max-width:none}
+#origin{background-image:linear-gradient(#f6dcafe0,#f6dcaf88),url(../assets/images/alps.webp)}
+.row{display:grid;gap:6px}
+}
+@media(prefers-reduced-motion:reduce){
+*{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+#home{height:100svh}
+}
+@media(prefers-reduced-motion:no-preference){
+  #home{height:200svh}
+  #origin{margin-top:-100svh;opacity:var(--reveal,0);pointer-events:none}
+  #origin.visible{pointer-events:auto}
+  #origin .copy{transform:translateY(calc(45px * (1 - var(--reveal,0))))}
+}
+@media(prefers-reduced-motion:reduce){
+  canvas{display:none}
+  .camera{transform:none}
+}
+
+/* Portfolio copy and chapter layouts */
+.role em{font-size:.78em}
+nav:not([hidden]){overflow:auto;align-content:safe center}
+nav a{font-size:min(6.6svh,9vw)}
+#origin{padding-block:clamp(90px,12svh,155px) 7svh}
+#origin h2{margin:.18em 0 .24em}
+#origin p{max-width:min(42vw,42rem);font-size:clamp(20px,1.58vw,30px);line-height:1.3;margin:.75em 0}
+#origin p em{color:#752811}
+#origin .next{margin-top:1.6svh}
+@media(min-width:851px){
+ #origin{background-image:linear-gradient(90deg,#f4d7a6ef 12%,#f4d7a6cf 45%,transparent 72%),url(../assets/images/alps.webp)}
+ #origin .route{width:81%;left:19%}
+}
+.row{gap:1em}
+.row span{text-align:right;font-size:.87em}
+summary{gap:1rem}
+summary small{margin-left:auto;text-align:right}
+summary::-webkit-details-marker{display:none}
+details p,#dispatch p{font-size:clamp(21px,1.8vw,32px);max-width:48ch;margin:0 0 1em}
+.links,.record{display:flex;gap:1.5em;flex-wrap:wrap;font-size:clamp(20px,2vw,36px);margin-bottom:1.3em}
+.links a{text-decoration-thickness:1px;text-decoration-line:underline;text-underline-offset:.22em}
+.links a:hover{opacity:.76}
+.record,#dispatch .links{color:var(--gold)}
+dl{display:grid;grid-template-columns:38% 1fr}
+dt,dd{border-top:1px solid #a68b6466;padding:1em 0;margin:0}
+dt{font-size:clamp(22px,2vw,38px);padding-right:1em}
+dd{font:400 clamp(15px,1.15vw,22px)/1.65 Arial,sans-serif;display:flex;align-items:center}
+#dispatch p{margin:1em auto}
+#dispatch .links{justify-content:center}
+footer{margin-top:9vh;font-size:18px}
+body:has(#home + #origin.visible) header{background:linear-gradient(#100c09ed,transparent)}
+body:has(#home + #origin.visible) header.ink{background:linear-gradient(#efd1a5fa,transparent)}
+@media(max-width:850px){
+ #origin p{max-width:100%}
+ #origin{background-image:linear-gradient(#f6dcafe0,#f6dcafab),url(../assets/images/alps.webp)}
+ .route{display:none}
+ dl{display:block}
+ dt{padding-bottom:.3em}
+ dd{border:0;padding:0 0 1.4em}
+ summary{display:grid;grid-template-columns:1fr auto;gap:.4em}
+ summary small{margin:0;text-align:left;letter-spacing:.12em}
+ summary:after{grid-area:1/2/3/3}
+ .record,.links{gap:.65em}
+ .row{display:grid;gap:.25em}
+ .row span{text-align:left}
+}
+@media(max-width:700px){
+ .role{max-width:calc(50% - 24px);font-size:clamp(16px,4.7vw,22px)}
+ .role em{display:block;margin-top:.25em;line-height:1.1}
+ .scroll{width:42px}
+}
+#community dt em{font-size:.8em;color:#713317}
+
+/* Match the valley painting's cover crop at every aspect ratio. */
+#fires{
+  inset:auto;
+  top:50%;
+  left:var(--anchor,50%);
+  width:max(100cqw, 177.6833cqh);
+  height:auto;
+  transform:translate(calc(-1 * var(--anchor,50%)),-50%);
+  mix-blend-mode:screen;
+}
+#embers{mix-blend-mode:screen}
+
+.base{text-shadow:0 1px 5px #090401,0 0 15px #0e0805}
+
+/* The opening canvas disappears entirely after the title sequence. */
+#opening{display:none}
+.opening #opening{
+  display:block;position:fixed;inset:0;z-index:10;
+  width:100%;height:100%;pointer-events:auto;
+}
+.writing #opening,.opening:not(.burning) #opening{background:#fffdf8}
+.opening header,.opening .base{visibility:hidden}
+.arrived header,.arrived .base{animation:reveal-controls .72s cubic-bezier(.17,.8,.25,1) backwards}
+.arrived .base{animation-delay:.12s}
+@keyframes reveal-controls{from{opacity:0;translate:0 12px}}
+#intro-audio{display:none}
+.opening #intro-audio:not([hidden]){
+  display:block;position:fixed;z-index:11;
+  top:3vh;right:var(--pad);padding:0 14px;
+  background:#fffdf8d9;color:#694413;border:1px solid #b3894455;
+  border-radius:24px;letter-spacing:.13em
+}
