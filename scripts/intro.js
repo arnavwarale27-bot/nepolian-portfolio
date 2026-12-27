@@ -106,7 +106,7 @@
     scale=parseFloat(css.fontSize)/1000
     // The live title is still entering. Measure a stationary copy with its final tracking.
     const copy=title.cloneNode(true)
-    copy.style.cssText='animation:none;position:absolute;visibility:hidden;inset:0'
+    Object.assign(copy.style,{animation:'none',position:'absolute',visibility:'hidden',inset:'0'})
     copy.style.top=title.offsetTop+'px'
     title.parentNode.append(copy)
     const mark=document.createElement('span')

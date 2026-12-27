@@ -91,6 +91,11 @@ html:has(#museum[open]){overflow:hidden;overscroll-behavior:none}
   background:url(../assets/images/gilt.webp) left center/200% 100%;
   box-shadow:0 16px 22px #060300a8,0 2px 4px #100600;transition:filter .3s;
 }
+.painting.ulectro{--art:0% 0%}
+.painting.gemini{--art:50% 0%}
+.painting.nitte{--art:100% 0%}
+.painting.innovates{--art:0% 100%}
+.painting.internshala{--art:50% 100%}
 .painting{
   display:block;position:absolute;inset:10.35%;
   background:url(../assets/images/exhibits.webp) var(--art)/303% 202%;

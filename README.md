@@ -39,3 +39,9 @@ The browser renders the animated sequences in real time with Canvas, JavaScript,
 ## Publishing
 
 GitHub Pages serves the root of `main` at [arnavwarale.in](https://arnavwarale.in/). Keep `CNAME` in the repository. When adding a project, link to its page from Top Campaign, update the previous project’s next link and add the full URL to [the sitemap](https://arnavwarale.in/sitemap.xml). Each project has its own page title, description, canonical URL, structured data and 1200 × 630 sharing card.
+
+## Security
+
+Run `python3 _checks/security.py` to check the HTML policies and local asset paths. Each page declares its Content Security Policy before any resources load. Keep scripts, fonts, media and styles on this site. Only the homepage uses JavaScript. The JSON-LD blocks on the project pages contain search metadata.
+
+When editing the museum, keep artwork positions in `styles/museum.css` so the close-up view uses the same classes. Test both the animated intro and the fallback with JavaScript disabled. Keep credentials outside the repository and the site directory. GitHub Pages serves public files.

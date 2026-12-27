@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; script-src 'self'; script-src-attr 'none'; connect-src 'self'; style-src 'self'; style-src-attr 'none'; img-src 'self'; font-src 'self'; require-trusted-types-for 'script'; trusted-types 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Arnav Warale | Software Developer &amp; Cybersecurity Enthusiast</title>
 <meta name="description" content="Explore AI and cybersecurity projects by Arnav Mohaniraj Warale, a software developer in Pune, GDG Pune speaker, and founder and president of Syntax Squad.">
@@ -57,27 +59,15 @@
 <link rel="preload" href="assets/images/valley.webp" as="image">
 <link rel="preload" href="assets/images/napoleon.webp" as="image" fetchpriority="high">
 <link rel="stylesheet" href="styles/style.css?v=2">
-<link rel="stylesheet" href="styles/museum.css?v=2">
-<noscript>
-  <style>
-    #home{height:100svh}
-    #origin{margin-top:0;opacity:1;pointer-events:auto}
-    #origin .copy{transform:none}
-    header,#enter-museum{display:none}
-  </style>
-</noscript>
+<link rel="stylesheet" href="styles/museum.css?v=3">
+<noscript><link rel="stylesheet" href="styles/noscript.css"></noscript>
 <script defer src="scripts/main.js?v=2"></script>
 <script defer src="scripts/museum.js?v=2"></script>
 <script defer src="scripts/paper-burn.js"></script>
-<script defer src="scripts/intro.js?v=2"></script>
+<script defer src="scripts/intro.js?v=3"></script>
 </head>
 <body>
-<script>
-if ((!location.hash || location.hash === '#home') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  document.documentElement.classList.add('opening')
-  window.openingTimeout = setTimeout(() => document.documentElement.classList.remove('opening'), 14000)
-}
-</script>
+<script src="scripts/opening.js"></script>
 <canvas id="opening" aria-hidden="true"></canvas>
 <button id="intro-audio" hidden>Enable sound</button>
 <header>
@@ -225,7 +215,7 @@ if ((!location.hash || location.hash === '#home') && !matchMedia('(prefers-reduc
       <div class="canopy" aria-hidden="true"></div>
       <article class="wall">
         <button type="button" class="exhibit">
-          <span class="gilt"><span class="painting" style="--art:0% 0%"></span></span>
+          <span class="gilt"><span class="painting ulectro"></span></span>
           <span class="plaque">
             <small>Runner-up</small>
             <strong>U’Lectro 25–26</strong>
@@ -235,7 +225,7 @@ if ((!location.hash || location.hash === '#home') && !matchMedia('(prefers-reduc
       </article>
       <article class="wall">
         <button type="button" class="exhibit">
-          <span class="gilt"><span class="painting" style="--art:50% 0%"></span></span>
+          <span class="gilt"><span class="painting gemini"></span></span>
           <span class="plaque">
             <small>Second place · Solo developer</small>
             <strong>Google Gemini Hackathon</strong>
@@ -245,7 +235,7 @@ if ((!location.hash || location.hash === '#home') && !matchMedia('(prefers-reduc
       </article>
       <article class="wall">
         <button type="button" class="exhibit">
-          <span class="gilt"><span class="painting" style="--art:100% 0%"></span></span>
+          <span class="gilt"><span class="painting nitte"></span></span>
           <span class="plaque">
             <small>Top 50 · Special Appreciation</small>
             <strong>Nitte University, Udupi</strong>
@@ -255,7 +245,7 @@ if ((!location.hash || location.hash === '#home') && !matchMedia('(prefers-reduc
       </article>
       <article class="wall">
         <button type="button" class="exhibit">
-          <span class="gilt"><span class="painting" style="--art:0% 100%"></span></span>
+          <span class="gilt"><span class="painting innovates"></span></span>
           <span class="plaque">
             <small>National selection</small>
             <strong>India Innovates 2026</strong>
@@ -265,7 +255,7 @@ if ((!location.hash || location.hash === '#home') && !matchMedia('(prefers-reduc
       </article>
       <article class="wall">
         <button type="button" class="exhibit">
-          <span class="gilt"><span class="painting" style="--art:50% 100%"></span></span>
+          <span class="gilt"><span class="painting internshala"></span></span>
           <span class="plaque">
             <small>Student Partner · 2026</small>
             <strong>Internshala</strong>

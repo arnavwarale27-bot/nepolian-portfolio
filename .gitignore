@@ -4,3 +4,15 @@ node_modules/
 .env
 .env.*
 *.log
+
+# Keep local credentials out of the public portfolio.
+*.pem
+*.key
+*.p12
+*.pfx
+.netrc
+.npmrc
+credentials.json
+serviceAccountKey.json
+id_rsa
+id_ed25519
