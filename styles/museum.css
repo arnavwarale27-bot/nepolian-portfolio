@@ -3,8 +3,14 @@
   text-align:center;
   justify-content:center;
   padding:12svh 4vw;
+}
+#honours .museum-scene{
+  position:absolute;left:0;top:calc(-1 * var(--blend));z-index:-2;
+  width:100%;height:calc(100% + 2 * var(--blend));object-fit:cover;pointer-events:none;
+}
+#honours::before{
   background:radial-gradient(ellipse at center,#070401ac 5%,#0d050125 65%,#0d050140),
-             linear-gradient(transparent 60%,#0804039e),url(../assets/images/museum.webp) center/cover;
+             linear-gradient(transparent 60%,#0804039e);
 }
 #honours .copy{text-shadow:0 2px 22px #080502}
 #honours h2{font-size:clamp(70px,9.4vw,172px);margin:.18em 0 .22em}

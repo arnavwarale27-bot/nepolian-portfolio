@@ -1,6 +1,6 @@
 # Nepolian Portfolio
 
-Arnav Warale’s interactive portfolio, inspired by the art and architecture of the Napoleonic era.
+[Arnav Mohaniraj Warale’s portfolio](https://arnavwarale.in/) features software and cybersecurity projects, community work in Pune and a 360° museum inspired by the Napoleonic era.
 
 ## Run locally
 
@@ -24,12 +24,18 @@ Open [the portfolio](http://127.0.0.1:4173/) in your browser. Serving the files 
 | Path | Contents |
 | --- | --- |
 | `index.html` | Portfolio text, project links, chapter navigation, and museum exhibits |
+| `projects/<slug>/index.html` | Static pages describing each project with links to its repository |
+| `robots.txt` and `sitemap.xml` | Crawler instructions and the eight canonical URLs |
+| `favicon.svg` and `assets/images/` | Site icon, touch icon, sharing cards and portfolio artwork |
 | `styles/` | Main layout, responsive styling, and 3D museum |
 | `scripts/main.js` | Chapter transitions, battlefield, clock, and shared audio controls |
 | `scripts/intro.js` and `scripts/paper-burn.js` | Letter tracing, camera motion, fire, smoke, and ash |
 | `scripts/museum.js` | Museum navigation, exhibit close-ups, and narration |
-| `assets/images/` | WebP artwork for the battlefield, map, gallery, and gate |
 | `assets/audio/` | Opening track, writing and fire effects, and museum narration |
 | `assets/fonts/` | Local WOFF2 fonts and their licenses |
 
 The browser renders the animated sequences in real time with Canvas, JavaScript, and CSS. There are no standalone video files. The site respects the browser’s reduced-motion preference.
+
+## Publishing
+
+GitHub Pages serves the root of `main` at [arnavwarale.in](https://arnavwarale.in/). Keep `CNAME` in the repository. When adding a project, link to its page from Top Campaign, update the previous project’s next link and add the full URL to [the sitemap](https://arnavwarale.in/sitemap.xml). Each project has its own page title, description, canonical URL, structured data and 1200 × 630 sharing card.

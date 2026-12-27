@@ -29,7 +29,7 @@
     if(offset>=clip.duration) return
     gain=audio.createGain()
     gain.gain.setValueAtTime(0,audio.currentTime)
-    gain.gain.linearRampToValueAtTime(.67,audio.currentTime+.075)
+    gain.gain.linearRampToValueAtTime(.37,audio.currentTime+.075)
     source=audio.createBufferSource()
     source.buffer=clip
     source.connect(gain).connect(audio.destination)
@@ -52,7 +52,6 @@
       gain.gain.setTargetAtTime(0,audio.currentTime,.018)
       source.stop(audio.currentTime+.1)
     }
-    if(windLevel) windLevel.gain.setTargetAtTime(1,audio.currentTime,.18)
     clearTimeout(window.openingTimeout)
     root.classList.remove('writing','opening','burning')
     root.classList.add('arrived')

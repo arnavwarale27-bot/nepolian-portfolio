@@ -5,18 +5,22 @@ const nav = find('nav')
 const menuButton = find('#menu')
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 const paper = [...document.querySelectorAll('.paper')]
+const originSection = find('#origin')
+const topBar = find('header')
+const scrollLink = find('.scroll')
 
 function updateScene() {
   const progress = reduced.matches ? 0 : Math.min(1, Math.max(0, scrollY / (home.offsetHeight - stage.offsetHeight)))
-  stage.style.setProperty('--p', progress)
-  find('.scroll').style.pointerEvents = progress > .2 ? 'none' : ''
-  find('header').classList.toggle('ink', nav.hidden && (reduced.matches || progress > .88) && paper.some(el => {
+  const ink = nav.hidden && (reduced.matches || progress > .88) && paper.some(el => {
     const box = el.getBoundingClientRect()
     return box.top < 65 && box.bottom > 65
-  }))
+  })
   const reveal = reduced.matches ? 1 : Math.min(1, Math.max(0, (progress - .48) / .52))
-  find('#origin').style.setProperty('--reveal', reveal)
-  find('#origin').classList.toggle('visible', reveal > .65)
+  stage.style.setProperty('--p', progress)
+  scrollLink.style.pointerEvents = progress > .2 ? 'none' : ''
+  topBar.classList.toggle('ink',ink)
+  originSection.style.setProperty('--reveal', reveal)
+  originSection.classList.toggle('visible', reveal > .65)
 }
 addEventListener('scroll', updateScene, {passive:true})
 addEventListener('resize', updateScene)
@@ -45,7 +49,7 @@ function tick(){find('time').textContent = clock.format(new Date())+' IST'}
 tick()
 setInterval(tick,1000)
 
-// Both chapter tracks share the sound switch and the wind's audio context.
+// Both chapter tracks and the intro effects share one sound switch.
 async function loadTrack(ctx,url){
   const response = await fetch(url)
   if(!response.ok) throw new Error('Audio unavailable: '+url)
@@ -63,59 +67,70 @@ function playTrack(ctx,buffer,offset=0){
   return {track,level:volume.gain,start,offset}
 }
 
-let openingTrack, openingRetired=false
-async function playOpeningTrack(ctx){
-  const buffer = await loadTrack(ctx,'assets/audio/reel-intro.mp3')
-  if(openingRetired) return
-  openingTrack=playTrack(ctx,buffer)
+let audio, openingBuffer, openingTrack
+function playOpeningTrack(){
+  if(!openingBuffer || openingTrack || find('#museum').open) return
+  openingTrack=playTrack(audio,openingBuffer)
   const {start,level}=openingTrack
   // The vocals enter about 6 dB louder than the instrumental.
   level.linearRampToValueAtTime(.19,start+.35)
   level.setValueAtTime(.19,start+8.25)
   level.linearRampToValueAtTime(.095,start+9.1)
-  level.setValueAtTime(.095,start+buffer.duration-1.8)
-  level.linearRampToValueAtTime(0,start+buffer.duration)
-  openingTrack.track.onended=()=>{openingTrack=null}
+  level.setValueAtTime(.095,start+openingBuffer.duration-1.8)
+  level.linearRampToValueAtTime(0,start+openingBuffer.duration)
+  // Reapply the fades and vocal balance on each pass through the short reel.
+  openingTrack.track.onended=()=>{
+    openingTrack=null
+    playOpeningTrack()
+  }
 }
 
-let audio, windLevel
+function fadeOpeningTrack(){
+  if(!openingTrack) return
+  const now=audio.currentTime
+  const {track,level}=openingTrack
+  track.onended=null
+  const current=level.value
+  level.cancelScheduledValues(now)
+  level.setValueAtTime(current,now)
+  level.linearRampToValueAtTime(0,now+.12)
+  track.stop(now+.12)
+  openingTrack=null
+}
+
 function createAudio(){
   const ctx = new AudioContext()
-  if(!location.hash || location.hash === '#home'){
-    playOpeningTrack(ctx).catch(error=>console.warn('Opening track skipped',error))
-  }
-  const buffer = ctx.createBuffer(1,ctx.sampleRate*8,ctx.sampleRate)
-  const data = buffer.getChannelData(0)
-  for(let i=0;i<data.length;i++) data[i]=Math.random() * .6 - .3
-  const wind = ctx.createBufferSource()
-  wind.buffer = buffer
-  wind.loop = true
-  const filter = ctx.createBiquadFilter()
-  filter.frequency.value = 280
-  const breeze = ctx.createOscillator()
-  breeze.frequency.value = .093
-  const depth = ctx.createGain()
-  depth.gain.value = 145
-  breeze.connect(depth).connect(filter.frequency)
-  windLevel=ctx.createGain()
-  windLevel.gain.value=document.documentElement.classList.contains('opening') ? 0 : 1
-  wind.connect(filter).connect(windLevel).connect(ctx.destination)
-  wind.start()
-  breeze.start()
+  loadTrack(ctx,'assets/audio/reel-intro.mp3').then(buffer=>{
+    openingBuffer=buffer
+    playOpeningTrack()
+  }).catch(error=>console.warn('Opening track skipped',error))
   return ctx
 }
 const sound = find('#sound')
+const roomSound = find('#room-sound')
+let muted=false
+function displaySound(){
+  const playing=!muted && audio.state==='running'
+  const label=muted ? 'Sound off' : playing ? 'Sound on' : 'Enable sound'
+  sound.setAttribute('aria-pressed',playing)
+  roomSound.setAttribute('aria-pressed',playing)
+  find('#status').textContent=roomSound.textContent=label
+}
 function startSound(event){
-  if(sound.getAttribute('aria-pressed') !== 'true' || sound.contains(event?.target ?? null)) return
-  audio ??= createAudio()
+  if(muted || sound.contains(event?.target ?? null) || roomSound.contains(event?.target ?? null)) return
+  if(!audio){
+    audio=createAudio()
+    audio.addEventListener('statechange',displaySound)
+    displaySound()
+  }
   if(audio.state !== 'running') audio.resume().catch(() => {})
 }
-sound.onclick = () => {
-  const on = sound.getAttribute('aria-pressed') !== 'true'
-  sound.setAttribute('aria-pressed',on)
-  find('#status').textContent = on ? 'Sound on' : 'Sound off'
-  if(on) startSound()
-  else audio?.suspend()
+sound.onclick = roomSound.onclick = () => {
+  // A blocked autoplay attempt is different from an intentional mute.
+  muted=!muted && audio.state==='running'
+  if(muted) audio.suspend()
+  else startSound()
+  displaySound()
 }
 for(const type of ['pointerdown','touchend','keydown','click']) {
   window.addEventListener(type,startSound,{passive:true})
@@ -247,10 +262,17 @@ function drawSparks(t,frames){
     brush.fill()
   }
 }
-let lastFrame=-100, lastCamera=0
+let lastFrame=-100, lastCamera=0, heroFrame
+function scheduleHero(){
+  if(!heroFrame && !reduced.matches && nav.hidden && scrollY<=innerHeight &&
+     !document.documentElement.classList.contains('writing')){
+    heroFrame=requestAnimationFrame(paint)
+  }
+}
 function paint(ms){
-  requestAnimationFrame(paint)
-  if(document.documentElement.classList.contains('writing') || reduced.matches || scrollY>innerHeight || !nav.hidden) return
+  heroFrame=0
+  scheduleHero()
+  if(!heroFrame) return
   // Interpolate at display refresh rate, independently of the fire simulation.
   const elapsed=Math.min(50,ms-lastCamera)
   lastCamera=ms
@@ -268,4 +290,10 @@ function paint(ms){
   const frames=drawFires(ms/1000)
   drawSparks(ms/1000,frames)
 }
-requestAnimationFrame(paint)
+// Wake the battlefield only when it can be seen again.
+new MutationObserver(scheduleHero).observe(document.documentElement,{attributeFilter:['class']})
+new MutationObserver(scheduleHero).observe(nav,{attributeFilter:['hidden']})
+addEventListener('scroll',scheduleHero,{passive:true})
+addEventListener('resize',scheduleHero)
+reduced.addEventListener('change',scheduleHero)
+scheduleHero()

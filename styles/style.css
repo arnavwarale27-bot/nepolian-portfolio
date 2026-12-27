@@ -1,6 +1,6 @@
-@font-face{font-family:Cinzel;src:url(../assets/fonts/cinzel-latin-400-normal.woff2)}
-@font-face{font-family:Book;src:url(../assets/fonts/cormorant-garamond-latin-400-normal.woff2)}
-@font-face{font-family:Book;src:url(../assets/fonts/cormorant-garamond-latin-400-italic.woff2);font-style:italic}
+@font-face{font-family:Cinzel;font-display:swap;src:url(../assets/fonts/cinzel-latin-400-normal.woff2)}
+@font-face{font-family:Book;font-display:swap;src:url(../assets/fonts/cormorant-garamond-latin-400-normal.woff2)}
+@font-face{font-family:Book;font-display:swap;src:url(../assets/fonts/cormorant-garamond-latin-400-italic.woff2);font-style:italic}
 *{box-sizing:border-box}
 :root{--cream:#f4e7cf;--gold:#dec08a;--pad:4.2vw;scroll-behavior:smooth}
 body{margin:0;background:#0e0b09;color:var(--cream);font-family:Book,serif}
@@ -41,7 +41,7 @@ nav a:hover,button:hover,.scroll:hover{color:#c59554}
 .title{position:absolute;inset:0;padding-top:18svh;width:100%;text-align:center;transform:translateZ(-10vw) scale(calc(1.0625 + var(--p,0)*.6));opacity:calc(1 - var(--p,0)*2.9)}
 h1{font:400 min(20vw,34vh)/1.1 Cinzel,serif;margin:0;letter-spacing:.05em;padding-left:.05em;color:#f4e6c9;animation:enter 1.55s .86s cubic-bezier(.2,.65,.25,1) backwards}
 .portrait{position:absolute;inset:0;transform:translateZ(26vw) scale(.8375)}
-.figure{position:absolute;top:39%;left:51.5%;height:78%;transform-origin:45% 68%;transform:translateX(-50%) scale(calc(1 + var(--p,0)*2.8));mask-image:linear-gradient(90deg,black 81%,transparent 100%);filter:brightness(.88)}
+.figure{position:absolute;width:auto;top:39%;left:51.5%;height:78%;transform-origin:45% 68%;transform:translateX(-50%) scale(calc(1 + var(--p,0)*2.8));mask-image:linear-gradient(90deg,black 81%,transparent 100%);filter:brightness(.88)}
 .shade{background:linear-gradient(transparent 68%,#080604df 100%),radial-gradient(ellipse at center, transparent 45%,#08060469);box-shadow:inset 0 0 8vw #0806044a}
 .stage:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(130deg,#240805,#090605);opacity:calc(var(--p,0)*1.8 - .8)}
 .base{position:absolute;inset:auto var(--pad) 6% ;justify-content:space-between;opacity:calc(1 - var(--p,0)*5);animation:appear .85s 1.66s backwards}
@@ -58,7 +58,8 @@ time{display:block;color:var(--gold);font-variant-numeric:tabular-nums}
 header{animation:appear .8s 1.5s backwards}
 header:focus-within,body:has(nav:not([hidden])) header{opacity:1!important}
 .paper,.dark{min-height:100svh;position:relative;display:flex;align-items:center;padding:16vh 9vw 12vh}
-.paper{color:#301b0d;background:linear-gradient(90deg,#f4d7a6ed,transparent 75%),url(../assets/images/alps.webp) center/100% 100%}
+.paper{color:#301b0d}
+.paper::before{background:linear-gradient(90deg,#f4d7a6ed,transparent 75%),url(../assets/images/alps.webp) center/100% 100%}
 .route{position:absolute;inset:0;width:100%;height:100%;stroke:#8f2c1c;fill:none;stroke-width:2;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2s}
 .visible .route{stroke-dashoffset:0}
 .copy{position:relative;width:100%}
@@ -66,15 +67,16 @@ h2{font:400 clamp(54px,8vw,160px)/1 Book;margin:.3em 0 .5em;letter-spacing:-.05e
 p,.row,summary{font-size:clamp(22px,2.2vw,48px)}
 p{max-width:28vw}
 .next{display:inline-block;margin-top:5vh;border-bottom:1px solid;padding-bottom:10px}
-.dark{background:linear-gradient(#0c0907ec,#0c0907dd),url(../assets/images/valley.webp) center/cover}
+.dark::before{background:linear-gradient(#0c0907ec,#0c0907dd),url(../assets/images/valley.webp) center/cover}
 .row,summary{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #bea67f75;padding:2.5vh 0}
 .row span{font-style:italic;color:var(--gold)}
-#campaigns,#community{background:linear-gradient(#f0d4a7dc,#efcea0dc),url(../assets/images/alps.webp) center/cover}
+#campaigns::before,#community::before{background:linear-gradient(#f0d4a7dc,#efcea0dc),url(../assets/images/alps.webp) center/cover}
 summary{cursor:pointer;border-color:#301b0d55}
 summary:after{content:'+'}
 details[open] summary:after{content:'−'}
 details p,#dispatch p{max-width:none}
-#dispatch{text-align:center;background:linear-gradient(#0c0907aa,#0c0907bb),url(../assets/images/valley.webp) center/cover}
+#dispatch{text-align:center}
+#dispatch::before{background:linear-gradient(#0c0907aa,#0c0907bb),url(../assets/images/valley.webp) center/cover}
 @media(max-aspect-ratio: 6/5){
 .title{padding-top:24svh}
 .figure{top:calc(22% + 17vw);height:75%}
@@ -93,10 +95,10 @@ h1{font-size:21vw;margin-top:2vh;letter-spacing:.025em;padding-left:.025em}
 .scroll{font-size:0;gap:0;bottom:0}
 .role{font-size:19px}
 .location{font-size:8px;letter-spacing:.11em}
-.paper{background-size:cover;background-position:26% center}
+.paper::before{background-size:cover;background-position:26% center}
 .route{display:none}
 p{max-width:none}
-#origin{background-image:linear-gradient(#f6dcafe0,#f6dcaf88),url(../assets/images/alps.webp)}
+#origin::before{background-image:linear-gradient(#f6dcafe0,#f6dcaf88),url(../assets/images/alps.webp)}
 .row{display:grid;gap:6px}
 }
 @media(prefers-reduced-motion:reduce){
@@ -124,7 +126,7 @@ nav a{font-size:min(6.6svh,9vw)}
 #origin p em{color:#752811}
 #origin .next{margin-top:1.6svh}
 @media(min-width:851px){
- #origin{background-image:linear-gradient(90deg,#f4d7a6ef 12%,#f4d7a6cf 45%,transparent 72%),url(../assets/images/alps.webp)}
+ #origin::before{background-image:linear-gradient(90deg,#f4d7a6ef 12%,#f4d7a6cf 45%,transparent 72%),url(../assets/images/alps.webp)}
  #origin .route{width:81%;left:19%}
 }
 .row{gap:1em}
@@ -144,11 +146,15 @@ dd{font:400 clamp(15px,1.15vw,22px)/1.65 Arial,sans-serif;display:flex;align-ite
 #dispatch p{margin:1em auto}
 #dispatch .links{justify-content:center}
 footer{margin-top:9vh;font-size:18px}
-body:has(#home + #origin.visible) header{background:linear-gradient(#100c09ed,transparent)}
-body:has(#home + #origin.visible) header.ink{background:linear-gradient(#efd1a5fa,transparent)}
+header::before,header::after{
+  content:"";position:absolute;inset:0;z-index:-1;opacity:0;
+  background:linear-gradient(#100c09fa 20%,#100c09ed 72%,transparent);transition:opacity .4s;
+}
+header::after{background:linear-gradient(#efd1a5fa 20%,#efd1a5ef 72%,transparent)}
+body:has(#origin.visible) header:not(.ink)::before,header.ink::after{opacity:1}
 @media(max-width:850px){
  #origin p{max-width:100%}
- #origin{background-image:linear-gradient(#f6dcafe0,#f6dcafab),url(../assets/images/alps.webp)}
+ #origin::before{background-image:linear-gradient(#f6dcafe0,#f6dcafab),url(../assets/images/alps.webp)}
  .route{display:none}
  dl{display:block}
  dt{padding-bottom:.3em}
@@ -165,6 +171,8 @@ body:has(#home + #origin.visible) header.ink{background:linear-gradient(#efd1a5f
  .role em{display:block;margin-top:.25em;line-height:1.1}
  .scroll{width:42px}
 }
+#campaigns .links a:first-child{font-style:italic;color:#702715}
+#campaigns .links a:hover{text-decoration-thickness:2px}
 #community dt em{font-size:.8em;color:#713317}
 
 /* Match the valley painting's cover crop at every aspect ratio. */
@@ -198,4 +206,39 @@ body:has(#home + #origin.visible) header.ink{background:linear-gradient(#efd1a5f
   top:3vh;right:var(--pad);padding:0 14px;
   background:#fffdf8d9;color:#694413;border:1px solid #b3894455;
   border-radius:24px;letter-spacing:.13em
+}
+
+/* Extend each scene behind its neighbours. Only artwork fades, never the links. */
+.paper,.dark{--blend:clamp(44px,11svh,150px);isolation:isolate}
+.paper{z-index:1}
+.paper::before,.dark::before{
+  content:"";position:absolute;pointer-events:none;z-index:-1;
+  inset:calc(-1 * var(--blend)) 0;
+}
+#dispatch::before{bottom:0}
+.paper::before{
+  --edge:transparent,#0002 22%,#0008 50%,#000e 78%,black;
+  --depth:calc(2 * var(--blend));
+  mask:
+    linear-gradient(to bottom,var(--edge)) top / 100% var(--depth) no-repeat,
+    linear-gradient(black,black) center / 100% calc(100% - 2 * var(--depth) + 2px) no-repeat,
+    linear-gradient(to top,var(--edge)) bottom / 100% var(--depth) no-repeat;
+}
+#origin::before{
+  top:0;
+  mask:linear-gradient(to top,transparent,#0008 var(--blend),black var(--depth));
+}
+.route{mask-image:linear-gradient(to top,transparent,black calc(1.4 * var(--blend)))}
+@media(prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:view()){
+    .dark > .copy,.paper:not(#origin) > .copy{
+      animation:chapter-arrival linear both;
+      animation-timeline:view();
+      animation-range:entry 0% entry 35%;
+    }
+  }
+}
+@keyframes chapter-arrival{
+  from{opacity:.28;translate:0 24px}
+  to{opacity:1;translate:0 0}
 }

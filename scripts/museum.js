@@ -8,7 +8,6 @@
   const index = find('#wall-index')
   const inspection = find('#inspection')
   const enter = find('#enter-museum')
-  const roomSound = find('#room-sound')
   const last = walls.length - 1
   const step = 360 / walls.length
   const wrap = i => (i % walls.length + walls.length) % walls.length
@@ -17,19 +16,6 @@
 
   // The museum track has its own source, routed through the site's sound switch.
   let soundtrack, cue
-  function displaySound(){
-    const enabled=sound.getAttribute('aria-pressed')
-    roomSound.setAttribute('aria-pressed',enabled)
-    roomSound.textContent=enabled==='true'?'Sound on':'Sound off'
-  }
-  roomSound.onclick=()=>{sound.click();displaySound()}
-  function silenceOutside(){
-    openingRetired=true
-    openingTrack?.track.stop()
-    if(!audio)return
-    windLevel.gain.cancelScheduledValues(audio.currentTime)
-    windLevel.gain.setValueAtTime(0,audio.currentTime)
-  }
   async function playMuseum(){
     if(!audio)return
     try{
@@ -161,8 +147,7 @@
     yaw=goal=0
     active=-1
     dragged=false
-    silenceOutside()
-    displaySound()
+    fadeOpeningTrack()
     museum.showModal()
     resize()
     draw()
@@ -193,7 +178,7 @@
       cue=null
       museum.close()
       museum.classList.remove('leaving')
-      if(audio)windLevel.gain.setTargetAtTime(1,audio.currentTime,.18)
+      playOpeningTrack()
       enter.focus({preventScroll:true})
     },delay)
   }
