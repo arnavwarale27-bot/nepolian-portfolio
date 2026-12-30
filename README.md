@@ -16,7 +16,7 @@ Open [the portfolio](http://127.0.0.1:4173/) in your browser. Serving the files 
 
 - Watch the golden lettering burn away, or click, scroll, or press Escape to skip.
 - Move the pointer horizontally for parallax. Scroll through the chapters or use the menu.
-- Enter the Honours Museum. Drag, swipe, or use the left and right arrow keys to turn. Select a painting to read its plaque. Use the circular gate or Escape to leave.
+- Enter the Honours Museum. Drag, swipe, or use the left and right arrow keys to turn. Select a document to read its details, then select the image to open it at full size. Use the circular gate or Escape to leave.
 - Use the sound switch to mute or resume playback. Some browsers require a tap before audio starts.
 
 ## Project layout
@@ -44,4 +44,4 @@ GitHub Pages serves the root of `main` at [arnavwarale.in](https://arnavwarale.i
 
 Run `python3 _checks/security.py` to check the HTML policies and local asset paths. Each page declares its Content Security Policy before any resources load. Keep scripts, fonts, media and styles on this site. Only the homepage uses JavaScript. The JSON-LD blocks on the project pages contain search metadata.
 
-When editing the museum, keep artwork positions in `styles/museum.css` so the close-up view uses the same classes. Test both the animated intro and the fallback with JavaScript disabled. Keep credentials outside the repository and the site directory. GitHub Pages serves public files.
+Museum images live in `assets/images/honours/`. Each exhibit in `index.html` supplies its own image, title and close-up details. Test both the animated intro and the fallback with JavaScript disabled. Keep credentials outside the repository and the site directory. GitHub Pages serves public files.

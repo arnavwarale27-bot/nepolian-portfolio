@@ -1,5 +1,4 @@
-// The six inward-facing walls meet at 60 degrees. Moving the vanishing point
-// to the centre of the room lets the camera yaw indefinitely in either direction.
+// Place each wall one apothem from the camera.
 ;(() => {
   const museum = find('#museum')
   const view = find('.panorama')
@@ -33,8 +32,8 @@
     }
   }
   function resize(){
-    const projectedWidth=Math.min(view.clientHeight*.98,view.clientWidth*1.43)
-    view.style.setProperty('--focal',projectedWidth*.8660254+'px')
+    const radius=view.clientWidth/(2*Math.tan(Math.PI/walls.length))
+    view.style.setProperty('--focal',radius+'px')
   }
   function draw(){
     room.style.setProperty('--turn',yaw+'deg')
@@ -43,13 +42,13 @@
     active=next
     const movingFocus=room.contains(document.activeElement)
     walls.forEach((wall,i)=>{
-      wall.firstElementChild.tabIndex=i===active?0:-1
+      wall.inert=i!==active
       if(i===active)index.children[i].setAttribute('aria-current','true')
       else index.children[i].removeAttribute('aria-current')
     })
-    if(movingFocus)walls[active].firstElementChild.focus({preventScroll:true})
+    if(movingFocus)walls[active].querySelector('button').focus({preventScroll:true})
     find('#to-gate').firstChild.textContent=active===last?'Exit museum ':'Find exit '
-    find('#art-hint').textContent=active===last?'Select the gate to leave':'Select a painting to inspect'
+    find('#art-hint').textContent=active===last?'Select the gate to leave':'Select a document to enlarge'
   }
   function rotate(now){
     frameId=0
@@ -80,19 +79,30 @@
     turn((Math.round(goal/step)+direction)*step)
   }
   walls.forEach((wall,i)=>{
-    const title=wall.querySelector('strong')?.textContent
+    const title=wall.getAttribute('aria-label')
     wall.style.setProperty('--azimuth',-i*step+'deg')
     const tab=document.createElement('button')
-    tab.textContent=['I','II','III','IV','V','◎'][i]
+    tab.textContent=['I','II','◎'][i]
     tab.setAttribute('aria-label',title?'View '+title:'View exit gate')
     tab.onclick=()=>goTo(i)
     index.append(tab)
-    wall.firstElementChild.onclick=e=>{
+    wall.onclick=e=>{
+      const exhibit=e.target.closest('button')
+      if(!exhibit)return
       if(dragged && e.detail)return
       if(i!==active || Math.abs(yaw-goal)>3){goTo(i);return}
       if(i===last){leave();return}
       const closeUp=find('.close-up')
-      closeUp.replaceChildren(...[...wall.firstElementChild.children].map(node=>node.cloneNode(true)))
+      const image=exhibit.querySelector('img').cloneNode()
+      image.loading='eager'
+      image.alt=exhibit.querySelector('strong').textContent
+      const full=document.createElement('a')
+      full.href=image.src
+      full.target='_blank'
+      full.rel='noopener'
+      full.title='Open full-size document'
+      full.append(image)
+      closeUp.replaceChildren(full,exhibit.querySelector('.plaque').cloneNode(true))
       inspection.showModal()
     }
   })
@@ -138,7 +148,7 @@
   }
   view.onpointerup=release
   view.onpointercancel=release
-  // Touch capture can transfer from the painting to the panorama mid-swipe.
+  // Touch capture can transfer from the exhibit to the panorama mid-swipe.
   view.onlostpointercapture=e=>{if(e.target===view)release(e)}
   window.addEventListener('pointerup',release)
   window.addEventListener('resize',()=>{if(museum.open)resize()})
