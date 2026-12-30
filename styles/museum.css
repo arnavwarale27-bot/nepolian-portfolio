@@ -62,11 +62,11 @@ html:has(#museum[open]){overflow:hidden;overscroll-behavior:none}
 }
 .collection{container-type:size}
 .display-grid{
-  position:absolute;inset:13% 17% 19%;max-width:max(105cqh,min(660px,66vw));margin:auto;display:flex;flex-wrap:wrap;
+  position:absolute;inset:13% 17% 19%;max-width:max(120cqh,min(660px,66vw));margin:auto;display:flex;flex-wrap:wrap;
   justify-content:center;align-content:center;gap:2cqh 2%;
 }
 .exhibit{
-  width:48%;height:32cqh;
+  width:31%;height:32cqh;
   display:flex;flex-direction:column;align-items:center;justify-content:center;
   gap:1cqh;text-transform:none;letter-spacing:normal;
 }
@@ -85,7 +85,7 @@ html:has(#museum[open]){overflow:hidden;overscroll-behavior:none}
 .exhibit .plaque :is(small,span){display:none}
 @media(max-aspect-ratio:6/5){
   .display-grid{inset:12% 4% 18%;max-width:none;gap:1.6cqh 3cqw}
-  .display-grid .exhibit{width:44cqw}
+  .display-grid .exhibit{width:44cqw;height:22cqh}
   .exhibit .plaque{padding:.12em .25em}
   .exhibit,.plaque strong{font-size:clamp(14px,min(4vw,2.65vh),26px)}
 }
