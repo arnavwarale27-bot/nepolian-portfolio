@@ -13,6 +13,20 @@
   let yaw=0, goal=0, active=-1, frameId, lastTime
   let gesture=null, dragged=false, wheelDelay, arrivalTimer
 
+  // Warm the previews as the visitor approaches the museum, before the dialog opens.
+  function loadPreviews(){
+    room.querySelectorAll('img[loading="lazy"]').forEach(img=>{
+      img.fetchPriority=walls[0].contains(img)?'high':'low'
+      img.loading='eager'
+    })
+  }
+  const approach=new IntersectionObserver(entries=>{
+    if(!entries.some(entry=>entry.isIntersecting))return
+    loadPreviews()
+    approach.disconnect()
+  },{rootMargin:'100% 0px'})
+  approach.observe(find('#honours'))
+
   // The museum track has its own source, routed through the site's sound switch.
   let soundtrack, cue
   async function playMuseum(){
@@ -99,12 +113,20 @@
         image.loading='eager'
         image.alt=exhibit.querySelector('strong').textContent
         const full=document.createElement('a')
-        full.href=image.src
+        full.href=image.dataset.full
         full.target='_blank'
         full.rel='noopener'
         full.title='Open full-size document'
         full.append(image)
         closeUp.prepend(full)
+        // Leave the preview visible until the selected original is decoded.
+        const original=new Image()
+        original.alt=image.alt
+        original.fetchPriority='high'
+        original.src=full.href
+        original.decode().then(()=>{
+          if(full.isConnected && inspection.open)image.replaceWith(original)
+        }).catch(()=>{ /* Keep the preview if the original cannot load. */ })
       }
       inspection.showModal()
     }
@@ -160,6 +182,7 @@
     yaw=goal=0
     active=-1
     dragged=false
+    loadPreviews()
     fadeOpeningTrack()
     museum.showModal()
     resize()
