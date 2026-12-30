@@ -16,7 +16,7 @@ Open [the portfolio](http://127.0.0.1:4173/) in your browser. Serving the files 
 
 - Watch the golden lettering burn away, or click, scroll, or press Escape to skip.
 - Move the pointer horizontally for parallax. Scroll through the chapters or use the menu.
-- Enter the Honours Museum. Drag, swipe, or use the left and right arrow keys to turn. Select a document to read its details, then select the image to open it at full size. Use the circular gate or Escape to leave.
+- Enter the Honours Museum. Drag, swipe, or use the left and right arrow keys to turn. Select an exhibit to read its details. Select a certificate image to open it at full size. Use the circular gate or Escape to leave.
 - Use the sound switch to mute or resume playback. Some browsers require a tap before audio starts.
 
 ## Project layout

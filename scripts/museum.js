@@ -48,7 +48,7 @@
     })
     if(movingFocus)walls[active].querySelector('button').focus({preventScroll:true})
     find('#to-gate').firstChild.textContent=active===last?'Exit museum ':'Find exit '
-    find('#art-hint').textContent=active===last?'Select the gate to leave':'Select a document to enlarge'
+    find('#art-hint').textContent=active===last?'Select the gate to leave':'Select an exhibit for details'
   }
   function rotate(now){
     frameId=0
@@ -82,7 +82,7 @@
     const title=wall.getAttribute('aria-label')
     wall.style.setProperty('--azimuth',-i*step+'deg')
     const tab=document.createElement('button')
-    tab.textContent=['I','II','◎'][i]
+    tab.textContent=['I','II','III','◎'][i]
     tab.setAttribute('aria-label',title?'View '+title:'View exit gate')
     tab.onclick=()=>goTo(i)
     index.append(tab)
@@ -93,16 +93,19 @@
       if(i!==active || Math.abs(yaw-goal)>3){goTo(i);return}
       if(i===last){leave();return}
       const closeUp=find('.close-up')
-      const image=exhibit.querySelector('img').cloneNode()
-      image.loading='eager'
-      image.alt=exhibit.querySelector('strong').textContent
-      const full=document.createElement('a')
-      full.href=image.src
-      full.target='_blank'
-      full.rel='noopener'
-      full.title='Open full-size document'
-      full.append(image)
-      closeUp.replaceChildren(full,exhibit.querySelector('.plaque').cloneNode(true))
+      closeUp.replaceChildren(exhibit.querySelector('.plaque').cloneNode(true))
+      const image=exhibit.querySelector('img')?.cloneNode()
+      if(image){
+        image.loading='eager'
+        image.alt=exhibit.querySelector('strong').textContent
+        const full=document.createElement('a')
+        full.href=image.src
+        full.target='_blank'
+        full.rel='noopener'
+        full.title='Open full-size document'
+        full.append(image)
+        closeUp.prepend(full)
+      }
       inspection.showModal()
     }
   })

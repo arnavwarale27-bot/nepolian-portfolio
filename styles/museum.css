@@ -89,6 +89,22 @@ html:has(#museum[open]){overflow:hidden;overscroll-behavior:none}
   .exhibit .plaque{padding:.12em .25em}
   .exhibit,.plaque strong{font-size:clamp(14px,min(4vw,2.65vh),26px)}
 }
+.achievements .exhibit{width:47%;height:28cqh}
+.achievements .plaque{
+  height:100%;align-content:center;gap:1.6cqh;padding:1.5cqh max(12px,1.5cqw);
+  outline:1px solid #c49b5f80;outline-offset:-6px;
+  background:radial-gradient(ellipse at top,#493421,#180f08 85%);
+}
+.achievements .plaque::before{content:"✦";color:var(--gold)}
+.achievements .plaque small{
+  display:block;color:var(--gold);font-size:clamp(10px,1.5vh,16px);letter-spacing:.12em;
+}
+.achievements .plaque strong{font-size:clamp(17px,min(2.4vw,4vh),44px);text-wrap:balance}
+.achievements .exhibit:hover .plaque{border-color:var(--cream);filter:brightness(1.15)}
+@media(max-height:500px){
+  .achievements .plaque::before{display:none}
+  .achievements .plaque small{letter-spacing:.05em}
+}
 .wall .gate{position:absolute;inset:0;margin:auto;display:flex;align-items:center;flex-direction:column;height:max-content}
 .portal{
   width:min(65vw,50vh);aspect-ratio:1;border-radius:50%;
